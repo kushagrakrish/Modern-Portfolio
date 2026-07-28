@@ -20,6 +20,9 @@ const Projects = dynamic(() =>
 const Skills = dynamic(() =>
   import("@/components/sections/skills").then((m) => m.Skills)
 );
+const Certifications = dynamic(() =>
+  import("@/components/sections/certifications").then((m) => m.Certifications)
+);
 const Contact = dynamic(() =>
   import("@/components/sections/contact").then((m) => m.Contact)
 );
@@ -38,6 +41,7 @@ export default function Home() {
       <Experience />
       <Projects />
       <Skills />
+      <Certifications />
       <Contact />
       <Footer />
     </main>

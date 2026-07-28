@@ -1,7 +1,7 @@
 "use client";
 
 import { personalInfo } from "@/data/portfolio-data";
-import { Github, Linkedin, Mail, Heart, ArrowUp } from "lucide-react";
+import { Brush, Linkedin, Mail, Heart, ArrowUp } from "lucide-react";
 
 export function Footer() {
   const scrollToTop = () => {
@@ -16,28 +16,28 @@ export function Footer() {
           <div>
             <a href="#home" className="flex items-center gap-2 group">
               <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center">
-                <span className="text-primary font-bold">K</span>
+                <span className="text-primary font-bold">D</span>
               </div>
               <span className="font-semibold">
-                Kushagra<span className="text-primary">.</span>
+                Disha<span className="text-primary">.</span>
               </span>
             </a>
             <p className="text-sm text-muted-foreground mt-2 max-w-xs">
-              Building scalable SaaS & performance-optimized frontend systems
-              for enterprise clients.
+              Crafting human-centered interfaces through research, design, and
+              thoughtful collaboration.
             </p>
           </div>
 
           {/* Center - Links */}
           <div className="flex justify-center gap-4">
             <a
-              href={personalInfo.github}
+              href={personalInfo.behance}
               target="_blank"
               rel="noopener noreferrer"
               className="p-2.5 rounded-lg hover:bg-secondary text-muted-foreground hover:text-foreground transition-all hover:-translate-y-0.5"
-              aria-label="GitHub"
+              aria-label="Behance"
             >
-              <Github size={20} />
+              <Brush size={20} />
             </a>
             <a
               href={personalInfo.linkedin}
@@ -67,7 +67,7 @@ export function Footer() {
               <ArrowUp size={18} />
             </button>
             <p className="text-xs text-muted-foreground text-right">
-              &copy; {new Date().getFullYear()} Kushagra Krishna. Made with{" "}
+              &copy; {new Date().getFullYear()} Disha Sorathiya. Made with{" "}
               <Heart
                 size={12}
                 className="inline text-red-500 fill-red-500"

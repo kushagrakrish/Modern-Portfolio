@@ -1,308 +1,222 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
-import Image from "next/image";
 import { SectionWrapper } from "@/components/ui/section-wrapper";
-import { Badge } from "@/components/ui/badge";
-import { experiences, education } from "@/data/portfolio-data";
-import { Briefcase, GraduationCap, ChevronRight, Calendar, MapPin } from "lucide-react";
+import { experiences, education, certifications } from "@/data/portfolio-data";
+import { Calendar, MapPin, GraduationCap, ChevronRight, Award } from "lucide-react";
+
+const roleEmojis = ["🎨", "📐", "✏️"];
 
 export function Experience() {
-  const timelineRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: timelineRef,
-    offset: ["start center", "end center"],
-  });
-
-  // Animated timeline line that fills as user scrolls
-  const lineHeight = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
+  const { ref, inView } = useInView({ threshold: 0.05, triggerOnce: true });
 
   return (
-    <SectionWrapper id="experience" className="py-24 lg:py-32 bg-secondary/30 relative overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-primary/3 rounded-full blur-[150px]" />
+    <SectionWrapper
+      id="experience"
+      className="py-24 lg:py-32 bg-secondary/20 relative overflow-hidden"
+    >
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-primary/4 rounded-full blur-[140px]" />
+        <div className="absolute bottom-0 left-0 w-80 h-80 bg-fuchsia-400/4 rounded-full blur-[120px]" />
+        {/* Decorative dots column */}
+        <div className="absolute top-1/4 right-8 flex flex-col gap-3 opacity-10 hidden xl:flex">
+          {[...Array(8)].map((_, i) => (
+            <div key={i} className="w-1.5 h-1.5 rounded-full bg-primary" />
+          ))}
+        </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
+      <div ref={ref} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+        {/* Editorial header */}
+        <div className="mb-16">
+          <motion.span
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="text-sm font-medium text-primary mb-2 tracking-wider uppercase"
+            className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-primary mb-3 border-l-2 border-primary pl-3"
           >
             Career Journey
-          </motion.p>
+          </motion.span>
           <motion.h2
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight"
+            className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.05]"
           >
             Work{" "}
             <span className="gradient-text">Experience</span>
           </motion.h2>
         </div>
 
-        {/* Timeline */}
-        <div ref={timelineRef} className="relative max-w-4xl mx-auto">
-          {/* Static timeline track */}
-          <div className="absolute left-4 lg:left-1/2 top-0 bottom-0 w-px bg-border/50 lg:-translate-x-px" />
-
-          {/* Animated fill line */}
-          <motion.div
-            style={{ height: lineHeight }}
-            className="absolute left-4 lg:left-1/2 top-0 w-px bg-gradient-to-b from-primary via-fuchsia-500 to-primary lg:-translate-x-px origin-top"
-          />
-
-          <div className="space-y-16">
-            {experiences.map((exp, index) => (
-              <ExperienceCard
-                key={exp.id}
-                experience={exp}
-                index={index}
-                isLeft={index % 2 === 0}
-              />
-            ))}
-          </div>
+        {/* Experience cards — vertical stack, full width */}
+        <div className="space-y-5 mb-20">
+          {experiences.map((exp, i) => (
+            <ExperienceCard key={exp.id} exp={exp} index={i} inView={inView} emoji={roleEmojis[i] ?? "🎨"} />
+          ))}
         </div>
 
-        {/* Education Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-24 max-w-4xl mx-auto"
-        >
-          <div className="flex items-center gap-3 mb-8">
-            <motion.div
-              className="p-2.5 rounded-xl bg-primary/10"
-              whileHover={{ rotate: 15, scale: 1.1 }}
-              transition={{ type: "spring", stiffness: 300 }}
-            >
-              <GraduationCap size={24} className="text-primary" />
-            </motion.div>
-            <h3 className="text-2xl font-bold">Education</h3>
-          </div>
+        {/* Education + Certifications row */}
+        <div className="grid md:grid-cols-2 gap-8">
+          {/* Education */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ delay: 0.4, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="flex items-center gap-3 mb-6">
+              <div className="p-2.5 rounded-xl bg-primary/10">
+                <GraduationCap size={20} className="text-primary" />
+              </div>
+              <h3 className="text-xl font-bold">Education</h3>
+            </div>
 
-          <div className="grid md:grid-cols-2 gap-6">
-            {education.map((edu, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                whileHover={{ y: -4 }}
-                className="glass rounded-2xl p-6 hover:border-primary/30 transition-all duration-300 group"
-              >
+            {education.map((edu, i) => (
+              <div key={i} className="glass rounded-2xl p-6 hover:border-primary/20 transition-all duration-300 group">
                 <div className="flex items-center gap-2 mb-3">
-                  <Calendar size={14} className="text-primary" />
-                  <Badge variant="glass">
-                    {edu.period}
-                  </Badge>
+                  <Calendar size={12} className="text-muted-foreground" />
+                  <span className="text-xs text-muted-foreground font-medium">{edu.period}</span>
                 </div>
-                <h4 className="text-lg font-semibold group-hover:text-primary transition-colors">
+                <h4 className="font-semibold mb-1 group-hover:text-primary transition-colors text-sm leading-snug">
                   {edu.degree}
                 </h4>
-                <p className="text-muted-foreground text-sm mt-1">
-                  {edu.institution}
-                </p>
-                <div className="flex items-center gap-1 mt-2">
-                  <MapPin size={12} className="text-muted-foreground" />
-                  <p className="text-muted-foreground text-xs">
-                    {edu.location}
-                  </p>
+                <p className="text-muted-foreground text-sm">{edu.institution}</p>
+                <div className="flex items-center gap-1.5 mt-2">
+                  <MapPin size={11} className="text-muted-foreground/60" />
+                  <span className="text-xs text-muted-foreground/60">{edu.location}</span>
                 </div>
-              </motion.div>
+              </div>
             ))}
-          </div>
-        </motion.div>
+          </motion.div>
+
+          {/* Certifications */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ delay: 0.5, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="flex items-center gap-3 mb-6">
+              <div className="p-2.5 rounded-xl bg-primary/10">
+                <Award size={20} className="text-primary" />
+              </div>
+              <h3 className="text-xl font-bold">Certifications</h3>
+            </div>
+
+            <div className="space-y-3">
+              {certifications.map((cert, i) => (
+                <div key={i} className={`glass rounded-2xl p-5 transition-all duration-300 group ${cert.border} hover:shadow-lg`}>
+                  <div className="flex items-start gap-4">
+                    <span className="text-2xl flex-shrink-0">{cert.icon}</span>
+                    <div>
+                      <div className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-semibold ${cert.accent} bg-current/10 mb-1.5`} style={{ backgroundColor: "transparent" }}>
+                        <Award size={10} />
+                        <span className={cert.accent}>{cert.issuer}</span>
+                      </div>
+                      <p className="text-sm font-medium leading-snug">{cert.title}</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
       </div>
     </SectionWrapper>
   );
 }
 
 function ExperienceCard({
-  experience,
+  exp,
   index,
-  isLeft,
+  inView,
+  emoji,
 }: {
-  experience: (typeof experiences)[0];
+  exp: (typeof experiences)[0];
   index: number;
-  isLeft: boolean;
+  inView: boolean;
+  emoji: string;
 }) {
-  const { ref, inView } = useInView({ threshold: 0.15, triggerOnce: true });
+  const isActive = index === 0;
 
   return (
-    <div
-      ref={ref}
-      className={`relative flex flex-col lg:flex-row gap-8 ${
-        isLeft ? "lg:flex-row" : "lg:flex-row-reverse"
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ delay: index * 0.12, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      className={`group glass rounded-2xl overflow-hidden transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/5 ${
+        isActive ? "border-primary/20 hover:border-primary/40" : "hover:border-primary/15"
       }`}
     >
-      {/* Timeline dot — animated pulse */}
-      <motion.div
-        initial={{ scale: 0 }}
-        animate={inView ? { scale: 1 } : { scale: 0 }}
-        transition={{ type: "spring", stiffness: 400, damping: 15, delay: 0.2 }}
-        className="absolute left-4 lg:left-1/2 w-4 h-4 -translate-x-2 lg:-translate-x-2 top-8 z-10"
-      >
-        <div className="w-4 h-4 bg-primary rounded-full shadow-lg shadow-primary/50" />
-        <div className="absolute inset-0 bg-primary/50 rounded-full animate-ping" />
-      </motion.div>
+      <div className="grid md:grid-cols-12 gap-0">
+        {/* Left accent panel */}
+        <div className={`md:col-span-1 flex md:flex-col items-center justify-start md:justify-between gap-4 p-4 md:p-5 border-b md:border-b-0 md:border-r border-border/30 ${
+          isActive ? "bg-primary/5" : "bg-secondary/20"
+        }`}>
+          <span className="text-3xl">{emoji}</span>
+          {isActive && (
+            <span className="hidden md:flex items-center justify-center">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            </span>
+          )}
+        </div>
 
-      {/* Empty space */}
-      <div className="hidden lg:block lg:w-1/2" />
-
-      {/* Card */}
-      <motion.div
-        initial={{
-          opacity: 0,
-          x: isLeft ? 50 : -50,
-          rotateY: isLeft ? 10 : -10,
-        }}
-        animate={
-          inView
-            ? { opacity: 1, x: 0, rotateY: 0 }
-            : { opacity: 0, x: isLeft ? 50 : -50, rotateY: isLeft ? 10 : -10 }
-        }
-        transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-        className="ml-12 lg:ml-0 lg:w-1/2"
-      >
-        <motion.div
-          whileHover={{ y: -4 }}
-          className="glass rounded-2xl p-6 lg:p-8 hover:border-primary/30 transition-all duration-500 group hover:shadow-2xl hover:shadow-primary/5"
-        >
-          {/* Header */}
-          <div className="flex items-start justify-between mb-4">
-            <div className="flex-1">
-              <div className="flex items-center gap-2 mb-3">
-                <Calendar size={14} className="text-muted-foreground" />
-                <Badge variant="glass">
-                  {experience.period}
-                </Badge>
-              </div>
-              <div className="flex items-center gap-2 mb-1">
-                <Briefcase size={16} className="text-primary" />
-                <h3 className="text-xl font-bold group-hover:text-primary transition-colors">
-                  {experience.role}
-                </h3>
-              </div>
-              {experience.companyUrl ? (
-                <a
-                  href={experience.companyUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-muted-foreground font-medium hover:text-primary transition-colors inline-block"
-                >
-                  {experience.company}
-                </a>
-              ) : (
-                <p className="text-muted-foreground font-medium">
-                  {experience.company}
-                </p>
+        {/* Main content */}
+        <div className="md:col-span-11 p-5 lg:p-7">
+          <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
+            <div>
+              {isActive && (
+                <span className="inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-400/10 text-emerald-400 border border-emerald-400/20 mb-2">
+                  Current Role
+                </span>
               )}
-              {experience.project && (
-                <div className="flex items-center gap-2 mt-1">
-                  {experience.clientUrl ? (
-                    <a
-                      href={experience.clientUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm text-primary/80 hover:text-primary transition-colors"
-                    >
-                      {experience.project}
-                    </a>
-                  ) : (
-                    <p className="text-sm text-primary/80">
-                      {experience.project}
-                    </p>
-                  )}
-                </div>
-              )}
-              <div className="flex items-center gap-1 mt-1">
-                <MapPin size={12} className="text-muted-foreground" />
-                <p className="text-xs text-muted-foreground">
-                  {experience.location}
-                </p>
-              </div>
+              <h3 className="text-lg lg:text-xl font-bold group-hover:text-primary transition-colors">
+                {exp.role}
+              </h3>
+              <p className="text-muted-foreground font-medium text-sm mt-0.5">{exp.company}</p>
             </div>
-
-            {/* Company logos */}
-            <div className="flex flex-col items-end gap-2 flex-shrink-0">
-              {experience.secondaryLogo && (
-                <div className="relative w-20 h-8">
-                  <Image
-                    src={experience.secondaryLogo}
-                    alt="Company logo"
-                    fill
-                    className="object-contain"
-                    sizes="80px"
-                  />
-                </div>
-              )}
-              {experience.logo && (
-                <div className="relative w-16 h-16 rounded-xl overflow-hidden border border-border/50">
-                  <Image
-                    src={experience.logo}
-                    alt={experience.company}
-                    fill
-                    className="object-contain p-1"
-                    sizes="64px"
-                  />
-                </div>
-              )}
+            <div className="text-right flex-shrink-0">
+              <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-1">
+                <Calendar size={11} />
+                <span>{exp.period}</span>
+              </div>
+              <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                <MapPin size={11} />
+                <span>{exp.location}</span>
+              </div>
             </div>
           </div>
 
-          {/* Highlights — stagger in */}
+          {/* Highlights */}
           <div className="space-y-2 mb-5">
-            {experience.highlights.map((highlight, idx) => (
+            {exp.highlights.map((h, i) => (
               <motion.div
-                key={idx}
-                initial={{ opacity: 0, x: -10 }}
+                key={i}
+                initial={{ opacity: 0, x: -8 }}
                 animate={inView ? { opacity: 1, x: 0 } : {}}
-                transition={{ delay: 0.3 + idx * 0.08, duration: 0.4 }}
-                className="flex items-start gap-2 group/item"
+                transition={{ delay: index * 0.12 + i * 0.07 + 0.2 }}
+                className="flex items-start gap-2"
               >
-                <ChevronRight
-                  size={14}
-                  className="text-primary mt-1 flex-shrink-0 group-hover/item:translate-x-0.5 transition-transform"
-                />
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {highlight}
-                </p>
+                <ChevronRight size={13} className="text-primary mt-1 flex-shrink-0" />
+                <p className="text-sm text-muted-foreground leading-relaxed">{h}</p>
               </motion.div>
             ))}
           </div>
 
-          {/* Tech Stack */}
+          {/* Tool tags */}
           <div className="flex flex-wrap gap-1.5">
-            {experience.techStack.map((tech, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={inView ? { opacity: 1, scale: 1 } : {}}
-                transition={{ delay: 0.5 + idx * 0.05 }}
+            {exp.techStack.map((tool, i) => (
+              <span
+                key={i}
+                className="text-xs px-2.5 py-1 rounded-full bg-primary/5 border border-primary/15 text-primary/80 font-medium"
               >
-                <Badge
-                  variant="secondary"
-                  className="text-xs hover:bg-primary/10 hover:text-primary transition-colors"
-                >
-                  {tech}
-                </Badge>
-              </motion.div>
+                {tool}
+              </span>
             ))}
           </div>
-        </motion.div>
-      </motion.div>
-    </div>
+        </div>
+      </div>
+    </motion.div>
   );
 }

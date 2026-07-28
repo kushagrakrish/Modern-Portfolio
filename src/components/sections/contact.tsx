@@ -9,13 +9,13 @@ import {
   Mail,
   Phone,
   MapPin,
-  Github,
   Linkedin,
   Globe,
   Send,
   CheckCircle2,
   AlertCircle,
   MessageSquare,
+  Brush,
 } from "lucide-react";
 
 export function Contact() {
@@ -77,7 +77,7 @@ export function Contact() {
   ];
 
   const socialLinks = [
-    { icon: <Github size={20} />, label: "GitHub", href: personalInfo.github },
+    { icon: <Brush size={20} />, label: "Behance", href: personalInfo.behance },
     { icon: <Linkedin size={20} />, label: "LinkedIn", href: personalInfo.linkedin },
   ];
 

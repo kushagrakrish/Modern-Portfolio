@@ -14,6 +14,7 @@ const navLinks = [
   { href: "#experience", label: "Experience" },
   { href: "#projects", label: "Projects" },
   { href: "#skills", label: "Skills" },
+  { href: "#certifications", label: "Certifications" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -93,10 +94,10 @@ export function Navbar() {
               whileHover={{ scale: 1.02 }}
             >
               <div className="w-9 h-9 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center">
-                <span className="text-primary font-bold text-lg">K</span>
+                <span className="text-primary font-bold text-lg">D</span>
               </div>
               <span className="font-semibold text-foreground hidden sm:block">
-                Kushagra<span className="text-primary">.</span>
+                Disha<span className="text-primary">.</span>
               </span>
             </motion.a>
 

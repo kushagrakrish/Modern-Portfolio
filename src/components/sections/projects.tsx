@@ -1,283 +1,226 @@
 "use client";
 
-import { useState, useRef } from "react";
-import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from "framer-motion";
-import Image from "next/image";
+import { motion, AnimatePresence } from "framer-motion";
+import { useInView } from "react-intersection-observer";
 import { SectionWrapper } from "@/components/ui/section-wrapper";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { projects, projectsData } from "@/data/portfolio-data";
-import {
-  ExternalLink,
-  Github,
-  Lightbulb,
-  Target,
-  TrendingUp,
-  X,
-  ArrowRight,
-  Sparkles,
-} from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, Search, Pencil, MousePointer2, Code2, X, ChevronRight } from "lucide-react";
+
+// Design process steps — shown on each card
+const processSteps = [
+  { icon: <Search size={12} />, label: "Research" },
+  { icon: <Pencil size={12} />, label: "Wireframe" },
+  { icon: <MousePointer2 size={12} />, label: "Prototype" },
+  { icon: <Code2 size={12} />, label: "Handoff" },
+];
+
+// Project emoji icons for placeholder visuals
+const projectVisuals = ["🎨", "📱", "🗺️"];
 
 export function Projects() {
-  const [selectedProject, setSelectedProject] = useState<
-    (typeof projects)[0] | null
-  >(null);
-  const [showAll, setShowAll] = useState(false);
-
-  const displayedProjects = showAll ? projects : projects.slice(0, 4);
+  const [selected, setSelected] = useState<(typeof projects)[0] | null>(null);
+  const { ref, inView } = useInView({ threshold: 0.05, triggerOnce: true });
 
   return (
-    <SectionWrapper id="projects" className="py-24 lg:py-32 relative overflow-hidden">
-      {/* Subtle background */}
-      <div className="absolute inset-0">
-        <div className="absolute top-40 left-10 w-80 h-80 bg-primary/5 rounded-full blur-[100px]" />
-        <div className="absolute bottom-40 right-10 w-96 h-96 bg-fuchsia-500/5 rounded-full blur-[120px]" />
+    <SectionWrapper
+      id="projects"
+      className="py-24 lg:py-32 relative overflow-hidden bg-secondary/20"
+    >
+      {/* Decorative elements */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <div className="absolute -top-20 -right-20 w-96 h-96 rounded-full bg-primary/5 blur-[100px]" />
+        <div className="absolute bottom-0 left-0 w-80 h-80 rounded-full bg-fuchsia-500/5 blur-[120px]" />
+        {/* Dot grid top right */}
+        <div className="absolute top-10 right-10 grid grid-cols-5 gap-3 opacity-20">
+          {[...Array(25)].map((_, i) => (
+            <div key={i} className="w-1 h-1 rounded-full bg-primary" />
+          ))}
+        </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/20 bg-primary/5 mb-4"
-          >
-            <Sparkles size={14} className="text-primary" />
-            <span className="text-sm font-medium text-primary">Portfolio</span>
-          </motion.div>
-          <motion.h2
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight"
-          >
-            Featured{" "}
-            <span className="gradient-text">Projects</span>
-          </motion.h2>
+      <div ref={ref} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Section Header — editorial style */}
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16">
+          <div>
+            <motion.span
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-primary mb-3 border-l-2 border-primary pl-3"
+            >
+              Selected Work
+            </motion.span>
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.05]"
+            >
+              Design{" "}
+              <span className="gradient-text">Case Studies</span>
+            </motion.h2>
+          </div>
           <motion.p
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="text-muted-foreground mt-4 max-w-2xl mx-auto"
+            className="text-muted-foreground max-w-sm text-sm leading-relaxed md:text-right"
           >
             {projectsData.description}
           </motion.p>
         </div>
 
-        {/* Projects Grid */}
-        <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
-          <AnimatePresence>
-            {displayedProjects.map((project, index) => (
-              <TiltCard
-                key={project.id}
-                project={project}
-                index={index}
-                onClick={() => setSelectedProject(project)}
-              />
-            ))}
-          </AnimatePresence>
-        </div>
+        {/* Process legend */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.15 }}
+          className="flex items-center gap-2 mb-10 flex-wrap"
+        >
+          <span className="text-xs text-muted-foreground mr-1">Design Process:</span>
+          {processSteps.map((step, i) => (
+            <span key={i} className="flex items-center gap-1.5">
+              <span className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary/8 border border-primary/15 text-primary text-xs font-medium">
+                {step.icon}
+                {step.label}
+              </span>
+              {i < processSteps.length - 1 && (
+                <ChevronRight size={10} className="text-muted-foreground/40" />
+              )}
+            </span>
+          ))}
+        </motion.div>
 
-        {/* Show more/less */}
-        {projects.length > 4 && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="text-center mt-10"
-          >
-            <Button
-              variant="outline"
-              size="lg"
-              onClick={() => setShowAll(!showAll)}
-            >
-              {showAll ? "Show Less" : `View All ${projects.length} Projects`}
-            </Button>
-          </motion.div>
-        )}
+        {/* Case Study Cards — horizontal editorial layout */}
+        <div className="space-y-6">
+          {projects.map((project, index) => (
+            <CaseStudyCard
+              key={project.id}
+              project={project}
+              index={index}
+              visual={projectVisuals[index] ?? "🎨"}
+              inView={inView}
+              onOpen={() => setSelected(project)}
+            />
+          ))}
+        </div>
       </div>
 
-      {/* Project Modal */}
+      {/* Detail Modal */}
       <AnimatePresence>
-        {selectedProject && (
-          <ProjectModal
-            project={selectedProject}
-            onClose={() => setSelectedProject(null)}
-          />
+        {selected && (
+          <CaseStudyModal project={selected} onClose={() => setSelected(null)} />
         )}
       </AnimatePresence>
     </SectionWrapper>
   );
 }
 
-// 3D Tilt Card Component
-function TiltCard({
+function CaseStudyCard({
   project,
   index,
-  onClick,
+  visual,
+  inView,
+  onOpen,
 }: {
   project: (typeof projects)[0];
   index: number;
-  onClick: () => void;
+  visual: string;
+  inView: boolean;
+  onOpen: () => void;
 }) {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-
-  const rotateX = useSpring(useTransform(y, [-150, 150], [8, -8]), { stiffness: 300, damping: 30 });
-  const rotateY = useSpring(useTransform(x, [-150, 150], [-8, 8]), { stiffness: 300, damping: 30 });
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const centerX = rect.left + rect.width / 2;
-    const centerY = rect.top + rect.height / 2;
-    x.set(e.clientX - centerX);
-    y.set(e.clientY - centerY);
-  };
-
-  const handleMouseLeave = () => {
-    x.set(0);
-    y.set(0);
-  };
+  const colors = [
+    { bg: "from-rose-500/10 to-pink-500/5", accent: "bg-rose-500/10 text-rose-400", border: "hover:border-rose-400/30", num: "text-rose-500/20" },
+    { bg: "from-violet-500/10 to-purple-500/5", accent: "bg-violet-500/10 text-violet-400", border: "hover:border-violet-400/30", num: "text-violet-500/20" },
+    { bg: "from-sky-500/10 to-cyan-500/5", accent: "bg-sky-500/10 text-sky-400", border: "hover:border-sky-400/30", num: "text-sky-500/20" },
+  ];
+  const c = colors[index % colors.length]!;
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: index * 0.1, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      layout
-      className="perspective-container"
+      initial={{ opacity: 0, y: 40 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ delay: index * 0.12, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      onClick={onOpen}
+      className={`group relative glass rounded-2xl overflow-hidden cursor-pointer transition-all duration-500 ${c.border} hover:shadow-2xl hover:shadow-primary/5 hover:-translate-y-1`}
     >
-      <motion.div
-        ref={cardRef}
-        style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        className="group glass rounded-2xl overflow-hidden hover:border-primary/30 transition-all duration-300 cursor-pointer h-full flex flex-col hover:shadow-2xl hover:shadow-primary/5"
-        onClick={onClick}
-      >
-        {/* Project Image / Gradient */}
-        <div className="relative h-48 sm:h-56 overflow-hidden bg-gradient-to-br from-primary/10 via-secondary/50 to-violet-500/10">
-          {project.image ? (
-            <>
-              <Image
-                src={project.image}
-                alt={project.title}
-                fill
-                className="object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
-                sizes="(max-width: 768px) 100vw, 50vw"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent" />
-            </>
-          ) : (
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="text-center p-6">
-                <motion.div
-                  className="text-5xl mb-3"
-                  animate={{ y: [0, -8, 0] }}
-                  transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                >
-                  🚀
-                </motion.div>
-                <p className="text-sm font-medium text-muted-foreground">
-                  {project.title}
-                </p>
-              </div>
-            </div>
-          )}
-
-          {/* Featured badge */}
-          {project.featured && (
-            <div className="absolute top-4 left-4">
-              <Badge className="bg-primary/90 backdrop-blur-sm shadow-lg">
-                <Sparkles size={12} className="mr-1" />
-                Featured
-              </Badge>
-            </div>
-          )}
-
-          {/* Category */}
-          <div className="absolute top-4 right-4">
-            <Badge variant="glass">{project.category}</Badge>
-          </div>
+      <div className="grid md:grid-cols-5 gap-0">
+        {/* Left: visual panel */}
+        <div className={`md:col-span-1 relative bg-gradient-to-br ${c.bg} flex items-center justify-center min-h-[120px] md:min-h-[160px] border-r border-border/30`}>
+          <span className="text-5xl md:text-6xl">{visual}</span>
+          {/* Case number watermark */}
+          <span className={`absolute bottom-3 right-3 text-5xl font-black ${c.num} select-none leading-none`}>
+            {String(index + 1).padStart(2, "0")}
+          </span>
         </div>
 
-        {/* Project Info */}
-        <div className="p-6 flex-1 flex flex-col">
-          <h3 className="text-xl font-bold mb-2 group-hover:text-primary transition-colors">
-            {project.title}
-          </h3>
-          <p className="text-muted-foreground text-sm leading-relaxed mb-4 flex-1 line-clamp-3">
-            {project.solution}
-          </p>
+        {/* Right: content */}
+        <div className="md:col-span-4 p-6 lg:p-8 flex flex-col justify-between gap-4">
+          <div>
+            {/* Category + process flow */}
+            <div className="flex flex-wrap items-center gap-2 mb-3">
+              <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${c.accent}`}>
+                {project.category}
+              </span>
+              <span className="text-muted-foreground/40 text-xs hidden sm:inline">—</span>
+              {processSteps.map((step, i) => (
+                <span key={i} className="text-xs text-muted-foreground/50 flex items-center gap-1 hidden sm:flex">
+                  {step.icon} {step.label}
+                  {i < processSteps.length - 1 && <ChevronRight size={8} />}
+                </span>
+              ))}
+            </div>
 
-          {/* Tech Stack */}
-          <div className="flex flex-wrap gap-1.5 mb-4">
-            {project.techStack.slice(0, 4).map((tech, idx) => (
-              <Badge
-                key={idx}
-                variant="secondary"
-                className="text-xs hover:bg-primary/10 hover:text-primary transition-colors"
-              >
-                {tech}
-              </Badge>
-            ))}
-            {project.techStack.length > 4 && (
-              <Badge variant="secondary" className="text-xs">
-                +{project.techStack.length - 4}
-              </Badge>
-            )}
+            <h3 className="text-xl lg:text-2xl font-bold mb-2 group-hover:text-primary transition-colors duration-300">
+              {project.title}
+            </h3>
+            <p className="text-muted-foreground text-sm leading-relaxed line-clamp-2">
+              {project.problem}
+            </p>
           </div>
 
-          {/* Actions */}
-          <div className="flex items-center justify-between pt-4 border-t border-border">
-            <button className="text-sm text-primary font-medium flex items-center gap-1 group/btn">
-              <span className="group-hover/btn:mr-1 transition-all">View Case Study</span>
-              <ArrowRight size={14} className="group-hover/btn:translate-x-1 transition-transform" />
+          <div className="flex items-center justify-between">
+            {/* Tool tags */}
+            <div className="flex flex-wrap gap-1.5">
+              {project.techStack.slice(0, 3).map((t, i) => (
+                <span key={i} className="text-xs px-2.5 py-1 rounded-lg bg-secondary/70 border border-border/50 text-muted-foreground">
+                  {t}
+                </span>
+              ))}
+            </div>
+
+            {/* CTA */}
+            <button className="flex items-center gap-2 text-sm font-semibold text-primary group/btn ml-4 flex-shrink-0">
+              <span className="hidden sm:inline">View Case Study</span>
+              <span className="sm:hidden">View</span>
+              <span className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center group-hover/btn:bg-primary group-hover/btn:text-primary-foreground transition-all duration-300">
+                <ArrowRight size={13} />
+              </span>
             </button>
-            <div className="flex gap-2">
-              {project.github && project.github !== "#" && (
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={(e) => e.stopPropagation()}
-                  className="p-2 rounded-lg hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  <Github size={16} />
-                </a>
-              )}
-              {project.live && project.live !== "#" && (
-                <a
-                  href={project.live}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={(e) => e.stopPropagation()}
-                  className="p-2 rounded-lg hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  <ExternalLink size={16} />
-                </a>
-              )}
-            </div>
           </div>
         </div>
-      </motion.div>
+      </div>
     </motion.div>
   );
 }
 
-function ProjectModal({
+function CaseStudyModal({
   project,
   onClose,
 }: {
   project: (typeof projects)[0];
   onClose: () => void;
 }) {
+  const sections = [
+    { emoji: "🔍", title: "The Problem", content: project.problem },
+    { emoji: "💡", title: "The Solution", content: project.solution },
+    { emoji: "📈", title: "Impact & Outcome", content: project.impact },
+  ];
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -286,145 +229,86 @@ function ProjectModal({
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
       onClick={onClose}
     >
-      {/* Backdrop */}
       <motion.div
         initial={{ backdropFilter: "blur(0px)" }}
-        animate={{ backdropFilter: "blur(8px)" }}
+        animate={{ backdropFilter: "blur(12px)" }}
         exit={{ backdropFilter: "blur(0px)" }}
-        className="absolute inset-0 bg-background/70"
+        className="absolute inset-0 bg-background/75"
       />
 
-      {/* Modal */}
       <motion.div
-        initial={{ opacity: 0, scale: 0.9, y: 30 }}
+        initial={{ opacity: 0, scale: 0.92, y: 30 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.9, y: 30 }}
-        transition={{ type: "spring", stiffness: 300, damping: 30 }}
+        exit={{ opacity: 0, scale: 0.92, y: 30 }}
+        transition={{ type: "spring", stiffness: 280, damping: 28 }}
         onClick={(e) => e.stopPropagation()}
-        className="relative glass-strong rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto shadow-2xl"
+        className="relative glass-strong rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-2xl"
       >
-        {/* Close button */}
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 p-2 rounded-lg hover:bg-secondary z-10 text-muted-foreground hover:text-foreground transition-colors"
-        >
-          <X size={20} />
-        </button>
-
-        {/* Image */}
-        <div className="relative h-56 sm:h-64 bg-gradient-to-br from-primary/10 via-secondary/50 to-violet-500/10">
-          {project.image ? (
-            <>
-              <Image
-                src={project.image}
-                alt={project.title}
-                fill
-                className="object-cover rounded-t-2xl"
-                sizes="640px"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent" />
-            </>
-          ) : (
-            <div className="absolute inset-0 flex items-center justify-center rounded-t-2xl">
-              <div className="text-center p-6">
-                <div className="text-6xl mb-4">🚀</div>
-                <p className="text-lg font-semibold text-foreground">
-                  {project.title}
-                </p>
-              </div>
+        {/* Header bar */}
+        <div className="sticky top-0 z-10 glass-strong border-b border-border/50 px-6 py-4 flex items-center justify-between rounded-t-2xl">
+          <div className="flex items-center gap-3">
+            <span className="text-2xl">🎨</span>
+            <div>
+              <p className="text-xs text-muted-foreground">{project.category}</p>
+              <h3 className="font-bold leading-tight">{project.title}</h3>
             </div>
-          )}
+          </div>
+          <button
+            onClick={onClose}
+            className="p-2 rounded-xl hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors"
+          >
+            <X size={18} />
+          </button>
+        </div>
+
+        {/* Design process bar */}
+        <div className="px-6 py-4 border-b border-border/30 bg-secondary/20">
+          <div className="flex items-center gap-1 overflow-x-auto">
+            {processSteps.map((step, i) => (
+              <div key={i} className="flex items-center gap-1 flex-shrink-0">
+                <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary/10 text-primary text-xs font-medium">
+                  {step.icon}
+                  {step.label}
+                </span>
+                {i < processSteps.length - 1 && (
+                  <ChevronRight size={12} className="text-muted-foreground/30" />
+                )}
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Content */}
-        <div className="p-6 lg:p-8 -mt-12 relative">
-          <Badge className="mb-3">{project.category}</Badge>
-          <h3 className="text-2xl font-bold mb-6">{project.title}</h3>
+        <div className="p-6 lg:p-8 space-y-6">
+          {sections.map((s, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, x: -10 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: i * 0.08 }}
+              className="flex gap-4"
+            >
+              <span className="text-2xl flex-shrink-0 mt-0.5">{s.emoji}</span>
+              <div>
+                <h4 className="font-semibold mb-2 text-sm text-primary">{s.title}</h4>
+                <p className="text-muted-foreground text-sm leading-relaxed">{s.content}</p>
+              </div>
+            </motion.div>
+          ))}
 
-          {/* Case Study sections */}
-          <div className="space-y-6">
-            <CaseStudyBlock
-              icon={<Lightbulb size={18} />}
-              title="Problem"
-              content={project.problem}
-            />
-            <CaseStudyBlock
-              icon={<Target size={18} />}
-              title="Solution"
-              content={project.solution}
-            />
-            <CaseStudyBlock
-              icon={<TrendingUp size={18} />}
-              title="Business Impact"
-              content={project.impact}
-            />
-          </div>
-
-          {/* Tech Stack */}
-          <div className="mt-6 pt-6 border-t border-border">
-            <p className="text-sm font-medium mb-3">Tech Stack</p>
+          {/* Tools used */}
+          <div className="pt-5 border-t border-border/50">
+            <p className="text-xs text-muted-foreground uppercase tracking-widest mb-3 font-semibold">Tools & Methods</p>
             <div className="flex flex-wrap gap-2">
-              {project.techStack.map((tech, idx) => (
-                <Badge key={idx} variant="secondary">
-                  {tech}
-                </Badge>
+              {project.techStack.map((t, i) => (
+                <span key={i} className="text-xs px-3 py-1.5 rounded-full bg-primary/8 border border-primary/15 text-primary font-medium">
+                  {t}
+                </span>
               ))}
             </div>
-          </div>
-
-          {/* Links */}
-          <div className="flex gap-3 mt-6">
-            {project.github && project.github !== "#" && (
-              <Button variant="outline" asChild>
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Github size={16} className="mr-2" />
-                  Source Code
-                </a>
-              </Button>
-            )}
-            {project.live && project.live !== "#" && (
-              <Button asChild>
-                <a
-                  href={project.live}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <ExternalLink size={16} className="mr-2" />
-                  Live Demo
-                </a>
-              </Button>
-            )}
           </div>
         </div>
       </motion.div>
     </motion.div>
-  );
-}
-
-function CaseStudyBlock({
-  icon,
-  title,
-  content,
-}: {
-  icon: React.ReactNode;
-  title: string;
-  content: string;
-}) {
-  return (
-    <div className="flex gap-4">
-      <div className="p-2 rounded-lg bg-primary/10 text-primary h-fit flex-shrink-0">
-        {icon}
-      </div>
-      <div>
-        <h4 className="text-sm font-semibold mb-1">{title}</h4>
-        <p className="text-muted-foreground text-sm leading-relaxed">
-          {content}
-        </p>
-      </div>
-    </div>
   );
 }

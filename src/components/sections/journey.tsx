@@ -7,9 +7,9 @@ import { SectionWrapper } from "@/components/ui/section-wrapper";
 import { journeyData } from "@/data/portfolio-data";
 
 const cardColors = [
-  { bg: "from-violet-500/10 to-purple-500/10", border: "hover:border-violet-500/30", icon: "bg-violet-500/20", number: "text-violet-500/20" },
-  { bg: "from-fuchsia-500/10 to-pink-500/10", border: "hover:border-fuchsia-500/30", icon: "bg-fuchsia-500/20", number: "text-fuchsia-500/20" },
-  { bg: "from-amber-500/10 to-orange-500/10", border: "hover:border-amber-500/30", icon: "bg-amber-500/20", number: "text-amber-500/20" },
+  { bg: "from-rose-500/10 to-pink-500/10", border: "hover:border-rose-400/30", icon: "bg-rose-500/15", number: "text-rose-500/15" },
+  { bg: "from-fuchsia-500/10 to-purple-500/10", border: "hover:border-fuchsia-400/30", icon: "bg-fuchsia-500/15", number: "text-fuchsia-500/15" },
+  { bg: "from-sky-500/10 to-cyan-500/10", border: "hover:border-sky-400/30", icon: "bg-sky-500/15", number: "text-sky-500/15" },
 ];
 
 export function Journey() {
@@ -24,22 +24,22 @@ export function Journey() {
       </div>
 
       <div ref={containerRef} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
+        {/* Editorial header */}
+        <div className="mb-16">
+          <motion.span
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="text-sm font-medium text-primary mb-2 tracking-wider uppercase"
+            className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-primary mb-3 border-l-2 border-primary pl-3"
           >
             My Story
-          </motion.p>
+          </motion.span>
           <motion.h2
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-3"
+            className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.05] mb-3"
           >
             {journeyData.title}
           </motion.h2>
@@ -48,7 +48,7 @@ export function Journey() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="text-lg text-muted-foreground italic"
+            className="text-base text-muted-foreground italic max-w-lg"
           >
             {journeyData.subtitle}
           </motion.p>
