@@ -133,8 +133,43 @@ export const projectsData = {
 export const projects = [
   {
     id: 1,
+    title: "AI Chef",
+    category: "AI Cooking Companion",
+    emoji: "🍳",
+    image: null as string | null,
+    problem:
+      "Home cooks frequently face food waste and decision fatigue, trying to figure out what to cook with random leftover ingredients in their fridge or pantry.",
+    solution:
+      "Developed a smart kitchen assistant that allows users to input their ingredients manually or snap a photo of their fridge/pantry. The app uses Google's Gemini Pro AI to instantly identify ingredients, suggest tailored recipes, track pantry items, and estimate prep time and portions.",
+    impact:
+      "Empowered over 10,000+ home cooks to reduce food waste, save budget on groceries, and discover new recipes in under 25 minutes using real-time AI recipe generation.",
+    techStack: ["Next.js 16", "React 19", "Gemini Pro", "Clerk", "Strapi CMS", "Tailwind CSS", "Arcjet"],
+    github: "#",
+    live: "https://ai-chef-peach.vercel.app/",
+    featured: true,
+  },
+  {
+    id: 2,
+    title: "Modern Portfolio",
+    category: "Developer Portfolio",
+    emoji: "✨",
+    image: null as string | null,
+    problem:
+      "A professional frontend developer needs a modern, high-performance, and visually outstanding online presence to showcase skills, experience, and projects in a premium manner.",
+    solution:
+      "Created this responsive, highly interactive developer portfolio. Utilized Framer Motion for premium fluid micro-animations, 3D tilt effects on project cards, shadcn/ui for polished custom components, and Next.js for high-speed server-side rendering and static export optimization.",
+    impact:
+      "Delivered a premium digital resume with high performance, beautiful interactive components, and optimized layout structure for seamless user experiences.",
+    techStack: ["Next.js 14", "Framer Motion", "Tailwind CSS", "shadcn/ui", "Radix UI", "TypeScript"],
+    github: "https://github.com/kushagrakrish/Modern-Portfolio",
+    live: "https://kushagra-dev.vercel.app/",
+    featured: true,
+  },
+  {
+    id: 3,
     title: "Podcaster AI",
     category: "AI Podcast Platform",
+    emoji: "🎙️",
     image: null as string | null,
     problem:
       "Content creators needed an easy way to generate podcast content including transcripts and cover images from simple text prompts.",
@@ -148,9 +183,10 @@ export const projects = [
     featured: true,
   },
   {
-    id: 2,
+    id: 4,
     title: "CollabDoc",
     category: "Real-Time Editor",
+    emoji: "📝",
     image: null as string | null,
     problem:
       "Teams needed a collaborative document editing solution with real-time presence indicators and contextual commenting.",
@@ -164,9 +200,10 @@ export const projects = [
     featured: true,
   },
   {
-    id: 3,
+    id: 5,
     title: "Admin Dashboard",
     category: "Dashboard UI",
+    emoji: "📊",
     image: null as string | null,
     problem:
       "Businesses needed a fully responsive admin panel with rich data visualizations and a modular, reusable component structure.",

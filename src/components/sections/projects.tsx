@@ -182,7 +182,7 @@ function TiltCard({
                   animate={{ y: [0, -8, 0] }}
                   transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
                 >
-                  🚀
+                  {project.emoji || "🚀"}
                 </motion.div>
                 <p className="text-sm font-medium text-muted-foreground">
                   {project.title}
@@ -327,7 +327,7 @@ function ProjectModal({
           ) : (
             <div className="absolute inset-0 flex items-center justify-center rounded-t-2xl">
               <div className="text-center p-6">
-                <div className="text-6xl mb-4">🚀</div>
+                <div className="text-6xl mb-4">{project.emoji || "🚀"}</div>
                 <p className="text-lg font-semibold text-foreground">
                   {project.title}
                 </p>
