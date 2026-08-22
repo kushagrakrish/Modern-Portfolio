@@ -150,6 +150,32 @@ export const projects = [
   },
   {
     id: 2,
+    title: "Prept",
+    category: "AI Mock Interview Platform",
+    emoji: "🎯",
+    image: null as string | null,
+    problem:
+      "Job seekers struggle to get realistic, company-specific mock interviews and actionable feedback, while experienced interviewers lack the tools to generate role-specific questions and manage booking schedules seamlessly.",
+    solution:
+      "Designed and built a dual-sided interview platform using Next.js 16 and Prisma. Integrated GetStream.io for high-definition video calls, Stream Chat for persistent candidate-interviewer messaging, Arcjet for bot protection and rate limiting, and Gemini Pro AI to dynamically generate role-specific questions and deliver detailed post-interview feedback reports.",
+    impact:
+      "Created a robust, secure, and end-to-end interview prep system with credit-based booking, live AI co-pilot question generation, call recording playback, and detailed metrics-based performance reports.",
+    techStack: [
+      "Next.js 16",
+      "Stream SDK",
+      "Gemini Pro AI",
+      "Prisma",
+      "Arcjet",
+      "Clerk",
+      "Tailwind CSS",
+      "PostgreSQL",
+    ],
+    github: "https://github.com/kushagrakrish/Prept",
+    live: "https://prept-mocha.vercel.app/",
+    featured: true,
+  },
+  {
+    id: 3,
     title: "Modern Portfolio",
     category: "Developer Portfolio",
     emoji: "✨",
@@ -166,7 +192,7 @@ export const projects = [
     featured: true,
   },
   {
-    id: 3,
+    id: 4,
     title: "Podcaster AI",
     category: "AI Podcast Platform",
     emoji: "🎙️",
@@ -183,7 +209,7 @@ export const projects = [
     featured: true,
   },
   {
-    id: 4,
+    id: 5,
     title: "CollabDoc",
     category: "Real-Time Editor",
     emoji: "📝",
@@ -200,7 +226,7 @@ export const projects = [
     featured: true,
   },
   {
-    id: 5,
+    id: 6,
     title: "Admin Dashboard",
     category: "Dashboard UI",
     emoji: "📊",
